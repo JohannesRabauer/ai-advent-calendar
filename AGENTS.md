@@ -1,11 +1,12 @@
 # Agent instructions
 
-This repo holds only the door code: one self-contained folder per day,
-`day-01` … `day-24`. Planning, the lesson plan and door texts live in
-`C:\docs\projekte\live-coding-info\specials\ai-advent-calendar`.
+This is the public repo readers fetch doors from. The `day-NN` folders are
+published here automatically, one per day from 1 to 24 December, by a
+workflow in the private repo `ai-advent-calendar-doors`
+(`C:\docs\projekte\ai-advent-calendar-doors`). Build and fix doors there,
+never here: the workflow overwrites the folders here.
 
-The repo stays private until every door is finished. Never change its
-visibility; Johannes does that himself.
+Never change the visibility of this repo; Johannes does that himself.
 
 ## Asking the user to choose
 
