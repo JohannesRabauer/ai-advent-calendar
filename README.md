@@ -15,8 +15,8 @@ cd day01
 claude "grill me: add discount codes to the checkout"
 ```
 
-Works with Claude Code, GitHub Copilot CLI and Codex. Start `copilot` or
-`codex` instead of `claude` and paste the same prompt.
+Works with Claude Code, GitHub Copilot CLI, Codex and IBM Bob. Start
+`copilot`, `codex` or `bob` instead of `claude` and paste the same prompt.
 
 Every `day-NN` folder stands on its own. Open the doors you like, in any
 order.
