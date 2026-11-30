@@ -1,5 +1,7 @@
 # AI Advent Calendar 2026
 
+<a href="https://rabauer.dev/advent"><img src="assets/banner.jpg" alt="XDEV presents the AI Advent Calendar 2026, 1 to 24 December: 24 small experiments with AI coding agents, one door a day. A paper-cut workshop in a snowy village at night." width="100%"></a>
+
 **24 small experiments with AI coding agents, one a day from 1 to 24 December.**
 
 Every door is a tiny project and a few prompts. Each one shows you one idea for
@@ -52,4 +54,5 @@ Post there if a step is unclear, a prompt gives odd results or you found a
 better way. Short video invitations to each door go out every morning on
 YouTube, LinkedIn, Instagram, TikTok, X, Bluesky and Mastodon.
 
-Made by [Johannes Rabauer](https://rabauer.dev).
+Made by [Johannes Rabauer](https://rabauer.dev), presented by
+[XDEV Software](https://xdev.software).

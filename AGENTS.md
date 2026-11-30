@@ -23,7 +23,8 @@ you finish, go through the list and say which ones you checked.
 | Discussions | this repo's GitHub Discussions, category `door-NN` | Every door README links to its category. |
 
 What lives in this repo itself and is not overwritten: this `AGENTS.md`, the
-root `README.md` and `.claude`/`.bob` settings. Changing the list of
+root `README.md`, its banner in `assets/` (`banner.jpg`, rendered from the
+site's `og-site.jpg` and XDEV sticker) and `.claude`/`.bob` settings. Changing the list of
 supported agents (root `README.md`) also means changing the "About this
 calendar" text in `site/build.mjs` and the agent expanders in the door
 READMEs, all in the doors repo.
