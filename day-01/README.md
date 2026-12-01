@@ -10,19 +10,20 @@ well-known method. Then you compare.
 
 A name for a well-known method that the agent already knows. Say the name and
 you get the whole method, without describing it. Some of the most primary ones
-(from the [Semantic Anchors catalog](https://llm-coding.github.io/Semantic-Anchors/)):
+(from the [Semantic Anchors catalog](https://llm-coding.github.io/Semantic-Anchors/)
+by [Ralf D. Müller](https://github.com/rdmueller)):
 
 | Anchor | What the agent reaches for |
 |---|---|
-| [ADR according to Nygard](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/adr-according-to-nygard.adoc) | a decision record: status, context, decision, consequences |
-| [MADR](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/madr.adoc) | a decision record that keeps every option with its pros and cons |
-| [arc42](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/arc42.adoc) | a structured architecture document |
-| [Given-When-Then](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/bdd-given-when-then.adoc) | acceptance criteria as scenarios |
-| [TDD, London School](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/tdd-london-school.adoc) | test-first with mocks, designed from the outside in |
-| [SOLID Principles](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/solid-principles.adoc) | five object-oriented design rules |
-| [Pyramid Principle](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/pyramid-principle.adoc) | answer first, then the supporting arguments |
-| [5 Whys](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/five-whys.adoc) | a root-cause analysis |
-| [MoSCoW](https://github.com/LLM-Coding/Semantic-Anchors/blob/main/docs/anchors/moscow.adoc) | a priority list: must, should, could, won't |
+| [ADR according to Nygard](https://llm-coding.github.io/Semantic-Anchors/anchor/adr-according-to-nygard) | a decision record: status, context, decision, consequences |
+| [MADR](https://llm-coding.github.io/Semantic-Anchors/anchor/madr) | a decision record that keeps every option with its pros and cons |
+| [arc42](https://llm-coding.github.io/Semantic-Anchors/anchor/arc42) | a structured architecture document |
+| [Given-When-Then](https://llm-coding.github.io/Semantic-Anchors/anchor/bdd-given-when-then) | acceptance criteria as scenarios |
+| [TDD, London School](https://llm-coding.github.io/Semantic-Anchors/anchor/tdd-london-school) | test-first with mocks, designed from the outside in |
+| [SOLID Principles](https://llm-coding.github.io/Semantic-Anchors/anchor/solid-principles) | five object-oriented design rules |
+| [Pyramid Principle](https://llm-coding.github.io/Semantic-Anchors/anchor/pyramid-principle) | answer first, then the supporting arguments |
+| [5 Whys](https://llm-coding.github.io/Semantic-Anchors/anchor/five-whys) | a root-cause analysis |
+| [MoSCoW](https://llm-coding.github.io/Semantic-Anchors/anchor/moscow) | a priority list: must, should, could, won't |
 
 An anchor compresses a method, it does not replace precise instructions. If you
 need a specific variant, still say so.
@@ -153,8 +154,8 @@ next prompt.
   [about page](https://llm-coding.github.io/Semantic-Anchors/about) explains
   what makes a good one. Source on
   [GitHub](https://github.com/LLM-Coding/Semantic-Anchors).
-- [Why 5 words can beat a 200-line prompt](https://rdmueller.github.io/pages/blog/200-line-prompt.html),
-  and where the idea stops working.
+- [Why 5 words can beat a 200-line prompt](https://rdmueller.github.io/pages/blog/200-line-prompt.html)
+  by Ralf D. Müller, and where the idea stops working.
 - Matt Pocock calls the same idea a **leading word**: a compact concept the
   model already holds, which the agent thinks with while it works. See his
   [writing-for-agents skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md)
