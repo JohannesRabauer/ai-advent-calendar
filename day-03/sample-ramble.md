@@ -1,0 +1,7 @@
+okay so. The loading dock thing. Um, last night the sack was way too heavy and it, it basically tore at the bottom, so we want the app to, to check the weight before the sack goes out. So the idea is when you load the gifts it adds up the weight and if the sack is over the limit it warns you. The limit is 20 kilos. No wait, actually, Rupert said 15, 15 kilos is the real limit since the new sacks. So 15. Um. And it should, it should say which gift pushed it over, like, so you know what to take out again. Yeah.
+
+And then the glass stuff, like the snow globe, that's fragile, so the fragile ones need to go on top so nothing heavy crushes them. So, so the fragile ones get loaded first, before everything else, that's important. Heavy stuff at the bottom like it does now, that stays.
+
+What else. The gifts that don't fit, they, uh, they wait. Or they go in the next sack, or. We'll figure that out. Um. Oh and the warning, it should just be a warning, like a message, the person at the dock decides, we don't want to block them, they know what they're doing.
+
+Oh and it should show the total weight at the end in kilos, nobody thinks in grams. Yeah. So to sum up, anything over 20 kilos it warns, it tells you which gift did it, and actually if it's over it shouldn't let you close the sack at all, because that's exactly what happened last night, someone just ignored it. Okay. I think that's it.
