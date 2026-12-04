@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas market order</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <h1>Order at the market</h1>
+    <p class="sub">Pick up at the stand by the fountain.</p>
+
+    <div class="card">
+      <h2>Your treats</h2>
+      <div class="item" data-price="3.50">
+        <span class="name">Mulled wine</span>
+        <span class="price">3.50</span>
+        <span class="qty">
+          <a class="btn-q" data-delta="-1">-</a>
+          <span class="count">0</span>
+          <a class="btn-q" data-delta="1">+</a>
+        </span>
+      </div>
+      <div class="item" data-price="4.20">
+        <span class="name">Roasted almonds</span>
+        <span class="price">4.20</span>
+        <span class="qty">
+          <a class="btn-q" data-delta="-1">-</a>
+          <span class="count">0</span>
+          <a class="btn-q" data-delta="1">+</a>
+        </span>
+      </div>
+      <div class="item" data-price="2.80">
+        <span class="name">Gingerbread heart</span>
+        <span class="price">2.80</span>
+        <span class="qty">
+          <a class="btn-q" data-delta="-1">-</a>
+          <span class="count">0</span>
+          <a class="btn-q" data-delta="1">+</a>
+        </span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Your order</h2>
+      <div id="summary"></div>
+      <div class="total">Total: <span id="total">0.00</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Who is it for?</h2>
+      <input type="text" id="name" placeholder="Your name">
+      <input type="text" id="phone" placeholder="Phone (optional)">
+      <label class="check"><input type="checkbox" id="gift"> Gift wrap</label>
+      <a class="submit" id="send">Send order</a>
+      <div id="done"></div>
+    </div>
+  </div>
+  <script src="order.js"></script>
+</body>
+</html>
