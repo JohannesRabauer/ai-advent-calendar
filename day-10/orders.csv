@@ -1,0 +1,61 @@
+id,child,age,gift,size,fragile,weight_grams,deadline
+1,Marie,12,glass bauble set,small,yes,500,2026-12-23
+2,Noah,6,board game,medium,no,1100,2026-12-21
+3,Emma,12,wooden train,medium,no,900,2026-12-24
+4,Johanna,6,music box,small,yes,300,2026-12-22
+5,Ben,10,rocking horse,large,no,4200,2026-12-24
+6,Jonas,9,music box,small,yes,300,2026-12-22
+7,Clara,5,rocking horse,large,no,4200,2026-12-21
+8,Noah,7,wooden train,medium,no,900,2026-12-20
+9,Emma,3,puzzle,small,no,380,2026-12-20
+10,Lea,7,tea set,medium,yes,1300,2026-12-22
+11,Johanna,3,tea set,medium,yes,1300,2026-12-22
+12,Emma,10,puzzle,small,no,380,2026-12-23
+13,Mia,11,teddy bear,medium,no,600,2026-12-22
+14,Marie,9,sled,large,no,3500,2026-12-23
+15,Luis,6,glass bauble set,small,yes,500,2026-12-21
+16,Noah,6,snow globe,small,yes,400,2026-12-21
+17,Noah,9,rocking horse,large,no,4200,2026-12-24
+18,Johanna,6,paint set,small,no,520,2026-12-24
+19,Max,3,wooden train,medium,no,900,2026-12-21
+20,Lena,8,telescope,large,yes,2600,2026-12-20
+21,Leon,10,rocking horse,large,no,4200,2026-12-24
+22,Finn,5,paint set,small,no,520,2026-12-21
+23,Luis,11,telescope,large,yes,2600,2026-12-23
+24,Finn,6,glass bauble set,small,yes,500,2026-12-21
+25,Mia,5,teddy bear,medium,no,600,2026-12-23
+26,Clara,11,glass bauble set,small,yes,500,2026-12-24
+27,Jonas,10,board game,medium,no,1100,2026-12-24
+28,Leon,4,puzzle,small,no,380,2026-12-20
+29,Clara,9,rocking horse,large,no,4200,2026-12-23
+30,Elias,5,rocking horse,large,no,4200,2026-12-21
+31,Anna,9,board game,medium,no,1100,2026-12-21
+32,Mia,8,telescope,large,yes,2600,2026-12-20
+33,Felix,10,puzzle,small,no,380,2026-12-22
+34,Clara,10,sled,large,no,3500,2026-12-20
+35,Finn,7,rocking horse,large,no,4200,2026-12-20
+36,Leon,11,puzzle,small,no,380,2026-12-23
+37,Marie,4,music box,small,yes,300,2026-12-21
+38,Jonas,4,telescope,large,yes,2600,2026-12-21
+39,Ben,9,rocking horse,large,no,4200,2026-12-24
+40,Johanna,3,music box,small,yes,300,2026-12-24
+41,Emma,11,sled,large,no,3500,2026-12-21
+42,Lena,5,snow globe,small,yes,400,2026-12-23
+43,Clara,7,puzzle,small,no,380,2026-12-21
+44,Noah,7,rocking horse,large,no,4200,2026-12-22
+45,Jonas,7,wooden train,medium,no,900,2026-12-22
+46,Lena,7,music box,small,yes,300,2026-12-24
+47,Johanna,11,glass bauble set,small,yes,500,2026-12-22
+48,Sophie,2,glass bauble set,small,yes,500,2026-12-20
+49,Ben,9,teddy bear,medium,no,600,2026-12-23
+50,Sophie,12,sled,large,no,3500,2026-12-24
+51,Lea,6,paint set,small,no,520,2026-12-20
+52,Finn,10,tea set,medium,yes,1300,2026-12-22
+53,Hannah,7,sled,large,no,3500,2026-12-23
+54,Luis,10,snow globe,small,yes,400,2026-12-23
+55,Johanna,12,paint set,small,no,520,2026-12-23
+56,Anna,7,sled,large,no,3500,2026-12-21
+57,Hannah,3,rocking horse,large,no,4200,2026-12-21
+58,Noah,9,snow globe,small,yes,400,2026-12-21
+59,Max,7,teddy bear,medium,no,600,2026-12-23
+60,Felix,7,wooden train,medium,no,900,2026-12-20
