@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(write_file|apply_diff|insert_content|search_and_replace|execute_command)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node hooks/keep-tests-on.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
