@@ -1,0 +1,255 @@
+Subject: Plan sleigh runs and print a manifest per run
+
+Gifts now go out in sleigh runs, one run per sleigh, and every run gets a
+manifest. The rules from the workshop:
+
+- A run leaves on one day. A gift whose deadline is that very day still goes
+  with it. Only gifts with an earlier deadline are too late, and they are left
+  out.
+- A sleigh carries up to 5000 g. No gift is heavier than that.
+- The manifest prints every gift in capitals. Some gifts come in without a name
+  (the name column of the CSV is empty). Those are printed as "(unnamed)".
+- The shipping fee of a run is split between its gifts by weight. The shares add
+  up to the fee to the cent. Cents left over after rounding down go to the
+  heaviest gift of the run.
+
+---
+diff --git a/src/workshop/Manifest.java b/src/workshop/Manifest.java
+new file mode 100644
+index 0000000..ea81ff9
+--- /dev/null
++++ b/src/workshop/Manifest.java
+@@ -0,0 +1,24 @@
++package workshop;
++
++import java.math.BigDecimal;
++import java.util.List;
++
++/** Prints the manifest of a sleigh run. */
++public final class Manifest {
++
++    private Manifest() {
++    }
++
++    public static String print(int runNumber, Sleigh sleigh, BigDecimal fee) {
++        List<Gift> gifts = sleigh.load();
++        List<BigDecimal> shares = ShippingSplit.split(fee, gifts);
++        StringBuilder out = new StringBuilder();
++        out.append("Run ").append(runNumber).append(" (").append(sleigh.loadedGrams()).append(" g)\n");
++        for (int i = 0; i < gifts.size(); i++) {
++            Gift gift = gifts.get(i);
++            out.append(String.format("  %-3s %-16s %6d g %8s%n",
++                    gift.id(), gift.name().toUpperCase(), gift.weightGrams(), shares.get(i)));
++        }
++        return out.toString();
++    }
++}
+diff --git a/src/workshop/RunCalendar.java b/src/workshop/RunCalendar.java
+new file mode 100644
+index 0000000..b3fd211
+--- /dev/null
++++ b/src/workshop/RunCalendar.java
+@@ -0,0 +1,18 @@
++package workshop;
++
++import java.time.LocalDate;
++import java.util.List;
++
++/** Decides which gifts can still go out on a given day. */
++public final class RunCalendar {
++
++    private RunCalendar() {
++    }
++
++    /** The gifts that can still make their deadline when the run leaves on {@code runDay}. */
++    public static List<Gift> stillOnTime(List<Gift> gifts, LocalDate runDay) {
++        return gifts.stream()
++                .filter(gift -> gift.deadline().isAfter(runDay))
++                .toList();
++    }
++}
+diff --git a/src/workshop/ShippingSplit.java b/src/workshop/ShippingSplit.java
+new file mode 100644
+index 0000000..a4d6bd1
+--- /dev/null
++++ b/src/workshop/ShippingSplit.java
+@@ -0,0 +1,32 @@
++package workshop;
++
++import java.math.BigDecimal;
++import java.math.RoundingMode;
++import java.util.ArrayList;
++import java.util.List;
++
++/** Splits the shipping fee of a sleigh run between its gifts. */
++public final class ShippingSplit {
++
++    private ShippingSplit() {
++    }
++
++    /** One share per gift, in the order of the gifts, split by weight. */
++    public static List<BigDecimal> split(BigDecimal fee, List<Gift> gifts) {
++        BigDecimal totalWeight = BigDecimal.valueOf(
++                gifts.stream().mapToLong(Gift::weightGrams).sum());
++        List<BigDecimal> shares = new ArrayList<>();
++        BigDecimal assigned = BigDecimal.ZERO;
++        for (Gift gift : gifts) {
++            BigDecimal share = fee
++                    .multiply(BigDecimal.valueOf(gift.weightGrams()))
++                    .divide(totalWeight, 2, RoundingMode.DOWN);
++            shares.add(share);
++            assigned = assigned.add(share);
++        }
++        // The cents lost by rounding down are added to the last share, so the shares add up to the fee.
++        int last = shares.size() - 1;
++        shares.set(last, shares.get(last).add(fee.subtract(assigned)));
++        return shares;
++    }
++}
+diff --git a/src/workshop/Size.java b/src/workshop/Size.java
+index c7473b7..47ee837 100644
+--- a/src/workshop/Size.java
++++ b/src/workshop/Size.java
+@@ -1,5 +1,10 @@
+ package workshop;
+ 
+ public enum Size {
+-    SMALL, MEDIUM, LARGE
++    SMALL, MEDIUM, LARGE;
++
++    /** Lower case, for the manifest and for log lines. */
++    public String label() {
++        return name().toLowerCase();
++    }
+ }
+diff --git a/src/workshop/Sleigh.java b/src/workshop/Sleigh.java
+new file mode 100644
+index 0000000..bdd1658
+--- /dev/null
++++ b/src/workshop/Sleigh.java
+@@ -0,0 +1,31 @@
++package workshop;
++
++import java.util.ArrayList;
++import java.util.List;
++
++/** One sleigh run: a list of gifts that goes out together. */
++public final class Sleigh {
++
++    public static final int CAPACITY_GRAMS = 5000;
++
++    private final List<Gift> load = new ArrayList<>();
++    private int loadedGrams;
++
++    /** Puts the gift on the sleigh if it still fits. Returns false when it does not. */
++    public boolean tryLoad(Gift gift) {
++        if (loadedGrams + gift.weightGrams() > CAPACITY_GRAMS) {
++            return false;
++        }
++        load.add(gift);
++        loadedGrams += gift.weightGrams();
++        return true;
++    }
++
++    public List<Gift> load() {
++        return List.copyOf(load);
++    }
++
++    public int loadedGrams() {
++        return loadedGrams;
++    }
++}
+diff --git a/src/workshop/SleighPlanner.java b/src/workshop/SleighPlanner.java
+new file mode 100644
+index 0000000..fc43c52
+--- /dev/null
++++ b/src/workshop/SleighPlanner.java
+@@ -0,0 +1,31 @@
++package workshop;
++
++import java.time.LocalDate;
++import java.util.ArrayList;
++import java.util.List;
++
++/** Fills sleighs with the gifts that go out on a day, heaviest gifts first. */
++public class SleighPlanner {
++
++    private final GiftSorter sorter;
++
++    public SleighPlanner(GiftSorter sorter) {
++        this.sorter = sorter;
++    }
++
++    public List<Sleigh> plan(List<Gift> gifts, LocalDate runDay) {
++        List<Sleigh> sleighs = new ArrayList<>();
++        for (Gift gift : sorter.sort(RunCalendar.stillOnTime(gifts, runDay))) {
++            if (gift.weightGrams() > Sleigh.CAPACITY_GRAMS) {
++                throw new IllegalArgumentException("Gift " + gift.id() + " is too heavy for any sleigh");
++            }
++            boolean loaded = sleighs.stream().anyMatch(sleigh -> sleigh.tryLoad(gift));
++            if (!loaded) {
++                Sleigh next = new Sleigh();
++                next.tryLoad(gift);
++                sleighs.add(next);
++            }
++        }
++        return sleighs;
++    }
++}
+diff --git a/src/workshop/WeightSorter.java b/src/workshop/WeightSorter.java
+index 0e5d904..d376bfc 100644
+--- a/src/workshop/WeightSorter.java
++++ b/src/workshop/WeightSorter.java
+@@ -3,7 +3,7 @@ package workshop;
+ import java.util.Comparator;
+ import java.util.List;
+ 
+-/** Heaviest gifts first, so they end up at the bottom of the sack. */
++/** Heaviest gifts first, so they end up at the bottom of the sack. Equal weights keep the order of their ids. */
+ public class WeightSorter implements GiftSorter {
+ 
+     @Override
+@@ -14,7 +14,8 @@ public class WeightSorter implements GiftSorter {
+     @Override
+     public List<Gift> sort(List<Gift> gifts) {
+         return gifts.stream()
+-                .sorted(Comparator.comparingInt(Gift::weightGrams).reversed())
++                .sorted(Comparator.comparingInt(Gift::weightGrams).reversed()
++                        .thenComparing(Gift::id))
+                 .toList();
+     }
+ }
+diff --git a/src/workshop/Workshop.java b/src/workshop/Workshop.java
+index 186feac..159229f 100644
+--- a/src/workshop/Workshop.java
++++ b/src/workshop/Workshop.java
+@@ -1,10 +1,14 @@
+ package workshop;
+ 
++import java.math.BigDecimal;
++import java.time.LocalDate;
+ import java.util.List;
+ 
+-/** Starts the workshop: reads the gifts, sorts them and prints the loading order. */
++/** Starts the workshop: reads the gifts, plans the sleigh runs for a day and prints the manifests. */
+ public class Workshop {
+ 
++    private static final BigDecimal FEE_PER_RUN = new BigDecimal("12.50");
++
+     public static void main(String[] args) {
+         List<Gift> gifts = GiftCsv.parse(List.of(
+                 "g1;Wooden train;800;medium;2026-12-24",
+@@ -13,8 +17,10 @@ public class Workshop {
+                 "g4;Paint set;500;small;2026-12-22",
+                 "g5;Tin drum;650;medium;2026-12-23"));
+ 
+-        GiftSorter sorter = new WeightSorter();
+-        System.out.println("Sorted by " + sorter.name() + ":");
+-        sorter.sort(gifts).forEach(g -> System.out.println("  " + g.id() + " " + g.name() + " (" + g.weightGrams() + " g)"));
++        LocalDate runDay = LocalDate.of(2026, 12, 22);
++        List<Sleigh> runs = new SleighPlanner(new WeightSorter()).plan(gifts, runDay);
++        for (int i = 0; i < runs.size(); i++) {
++            System.out.print(Manifest.print(i + 1, runs.get(i), FEE_PER_RUN));
++        }
+     }
+ }
