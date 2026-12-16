@@ -1,0 +1,50 @@
+[
+  {
+    "id": "c-1",
+    "name": "Anna",
+    "wish": "Wooden train",
+    "niceScore": 9
+  },
+  {
+    "id": "c-2",
+    "name": "Ben",
+    "wish": "Picture book",
+    "niceScore": 7
+  },
+  {
+    "id": "c-3",
+    "name": "Clara",
+    "wish": "Rocking horse",
+    "niceScore": 10
+  },
+  {
+    "id": "c-4",
+    "name": "David",
+    "wish": "Paint set",
+    "niceScore": 6
+  },
+  {
+    "id": "c-5",
+    "name": "Emma",
+    "wish": "Tin drum",
+    "niceScore": 8
+  },
+  {
+    "id": "c-6",
+    "name": "Felix",
+    "wish": "Kite",
+    "niceScore": 9
+  },
+  {
+    "id": "c-7",
+    "name": "Greta",
+    "wish": "Puppet theatre",
+    "niceScore": 7
+  },
+  {
+    "id": "c-8",
+    "name": "Hugo",
+    "wish": "Chess set",
+    "niceScore": 5
+  }
+]

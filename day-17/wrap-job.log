@@ -1,0 +1,9 @@
+2026-11-12 02:14:06 wrap: start, 12 open orders
+2026-11-12 02:14:07 wrap: order o-1001 wrapped
+2026-11-12 02:14:07 wrap: order o-1002 wrapped
+2026-11-12 02:14:07 wrap: order o-1003 wrapped
+2026-11-12 02:14:07 wrap: order o-1004: TypeError: Cannot read properties of null (reading 'name')
+2026-11-12 02:14:07 wrap: 3 orders point at children who are no longer on the Nice List
+2026-11-12 02:14:08 wrap: ops note: the stale orders go away if the Nice List is reset and re-imported
+                          (DELETE /nice-list, needs MASTER_TOKEN). Nobody has tried it yet.
+2026-11-12 02:14:08 wrap: job stopped, 3 of 12 orders wrapped
