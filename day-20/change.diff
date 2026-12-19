@@ -1,0 +1,85 @@
+diff --git a/src/workshop/SackPacker.java b/src/workshop/SackPacker.java
+new file mode 100644
+index 0000000..0d1c0f6
+--- /dev/null
++++ b/src/workshop/SackPacker.java
+@@ -0,0 +1,34 @@
++package workshop;
++
++import java.util.ArrayList;
++import java.util.Comparator;
++import java.util.List;
++
++/** Packs gifts into sacks of at most 5 kg, heaviest gift first. */
++public class SackPacker {
++
++    public static final int MAX_SACK_GRAMS = 5_000;
++
++    public static List<List<Gift>> pack(List<Gift> gifts) {
++        List<Gift> heaviestFirst = gifts.stream()
++                .sorted(Comparator.comparingInt(Gift::weightGrams).reversed())
++                .toList();
++
++        List<List<Gift>> sacks = new ArrayList<>();
++        List<Gift> sack = new ArrayList<>();
++        int sackGrams = 0;
++        for (Gift gift : heaviestFirst) {
++            if (!sack.isEmpty() && sackGrams + gift.weightGrams() > MAX_SACK_GRAMS) {
++                sacks.add(sack);
++                sack = new ArrayList<>();
++                sackGrams = 0;
++            }
++            sack.add(gift);
++            sackGrams += gift.weightGrams();
++        }
++        if (!sack.isEmpty()) {
++            sacks.add(sack);
++        }
++        return sacks;
++    }
++}
+diff --git a/src/workshop/Sleigh.java b/src/workshop/Sleigh.java
+index 11105ae..710ada1 100644
+--- a/src/workshop/Sleigh.java
++++ b/src/workshop/Sleigh.java
+@@ -13,11 +13,8 @@ public class Sleigh {
+      * because the load limit is a hard limit.
+      */
+     public static int loadKg(List<Gift> gifts) {
+-        int grams = 0;
+-        for (Gift gift : gifts) {
+-            grams += gift.weightGrams();
+-        }
+-        return (grams + 999) / 1000;
++        int grams = gifts.stream().mapToInt(Gift::weightGrams).sum();
++        return Math.round(grams / 1000f);
+     }
+ 
+     public static boolean canTakeOff(List<Gift> gifts) {
+diff --git a/src/workshop/Workshop.java b/src/workshop/Workshop.java
+index 45f72a9..dea7179 100644
+--- a/src/workshop/Workshop.java
++++ b/src/workshop/Workshop.java
+@@ -3,7 +3,7 @@ package workshop;
+ import java.time.LocalDate;
+ import java.util.List;
+ 
+-/** Starts the workshop: weighs today's gifts and says whether the sleigh can take off. */
++/** Starts the workshop: packs today's gifts into sacks and says whether the sleigh can take off. */
+ public class Workshop {
+ 
+     public static void main(String[] args) {
+@@ -14,6 +14,13 @@ public class Workshop {
+                 new Gift("g4", "Paint set", 500, Size.SMALL, LocalDate.of(2026, 12, 22)),
+                 new Gift("g5", "Tin drum", 650, Size.MEDIUM, LocalDate.of(2026, 12, 23)));
+ 
++        List<List<Gift>> sacks = SackPacker.pack(gifts);
++        for (int i = 0; i < sacks.size(); i++) {
++            List<Gift> sack = sacks.get(i);
++            List<String> names = sack.stream().map(Gift::name).toList();
++            System.out.println("Sack " + (i + 1) + ": " + String.join(", ", names) + " (" + Sleigh.loadKg(sack) + " kg)");
++        }
++
+         System.out.println("Load: " + Sleigh.loadKg(gifts) + " kg of " + Sleigh.MAX_LOAD_KG + " kg");
+         System.out.println(Sleigh.canTakeOff(gifts) ? "Ready for take-off." : "Too heavy, unload something.");
+     }
