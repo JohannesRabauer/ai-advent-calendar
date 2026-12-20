@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "child": { "type": "string" },
+    "gift": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["toy", "book", "clothes", "tech", "sports", "art", "experience", "other", "not-a-wish"]
+    },
+    "verdict": { "type": "string", "enum": ["nice", "naughty", "unclear"] },
+    "confidence": { "type": "number" },
+    "reason": { "type": "string" }
+  },
+  "required": ["child", "gift", "category", "verdict", "confidence", "reason"],
+  "additionalProperties": false
+}
