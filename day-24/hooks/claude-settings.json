@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell|apply_patch",
+        "hooks": [
+          { "type": "command", "command": "node hooks/gate-guard.mjs" }
+        ]
+      }
+    ]
+  }
+}

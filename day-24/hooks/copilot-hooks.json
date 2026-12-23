@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "node hooks/gate-guard.mjs copilot",
+        "powershell": "node hooks/gate-guard.mjs copilot",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
